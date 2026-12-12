@@ -333,6 +333,8 @@ header small{font-size:12px;line-height:1.45;text-align:center;text-wrap:balance
 .sheet::before{display:none!important}.sheet{padding-top:22px!important}.lb .top .who small:empty{display:none}
 .card .meta{gap:8px}.card .meta .n{flex:1 1 auto;min-width:0}.card .meta .d{flex:none;white-space:nowrap}
 
+.lb .menu input{display:block;width:calc(100% - 12px);margin:4px 6px 6px;padding:10px 12px;border:1px solid #d6c9b3;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+.lb .menu input:focus{border-color:var(--ink)}
 /* ===== viewer: Instagram-style post (header · photo · actions · likes · caption) ===== */
 .lb .top{padding-bottom:6px}
 .lb .top .who b{font-size:15px;display:none}
@@ -391,7 +393,7 @@ header small{font-size:12px;line-height:1.45;text-align:center;text-wrap:balance
 
 <div class="lb" id="lb">
   <div class="top"><div class="who"><b id="lbn"></b></div><button id="lbmore" class="hide" aria-label="更多"></button><button id="lbx" aria-label="關閉"></button></div>
-  <div class="menu hide" id="lbmenu"><button id="lbd" class="del">刪除這張照片</button></div>
+  <div class="menu hide" id="lbmenu"><input id="lbnm" class="hide" maxlength="12" placeholder="輸入發佈者的名字" autocomplete="off"><button id="lbd" class="del">刪除這張照片</button></div>
   <div class="stage" id="stg"><button class="nv l" id="lbp" aria-label="上一張"></button><img id="lbi" alt=""><button class="nv r" id="lbnx" aria-label="下一張"></button><div class="bh" id="bh"></div></div>
   <div class="info">
     <div class="acts"><button id="lbh" class="hb" aria-label="讚" aria-pressed="false"></button><span id="lbl" class="lk"></span></div>
@@ -402,7 +404,7 @@ header small{font-size:12px;line-height:1.45;text-align:center;text-wrap:balance
 
 <script>
 /* ===== 設定：貼上 Apps Script 部署後的網址（結尾是 /exec）。留空＝示範模式 ===== */
-var API_URL = "https://script.google.com/macros/s/AKfycbxfw3-qaZbdB2kplt_nicCyV01dvOlgKGi2VzcTEd4DsAT6is5ly_lVb2RxEZKFaL9G/exec";
+var API_URL = "";
 /* 行程日期（顯示在「哪一天」選單） */
 var TRIP = ["11/23","11/24","11/25","11/26","11/27","11/28","11/29","11/30","12/1","12/2","12/3","12/4","12/5","12/6"];
 
@@ -448,7 +450,7 @@ function apiPost(body){
 }
 function apiDel(p){
   if(DEMO){var l=(load("demo",null)||seed()).filter(function(x){return x.id!==p.id});save("demo",l);return Promise.resolve({ok:true})}
-  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"del",id:p.id,editKey:MINE[p.id]})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"刪除失敗");return j});
+  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"del",id:p.id,editKey:MINE[p.id]||"",name:p._nm||""})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"刪除失敗");return j});
 }
 function apiLike(id,on){
   if(DEMO){var l=load("demo",null)||seed();l.forEach(function(x){if(x.id===id){var L=(x.likes||[]).filter(function(c){return c!==CID});if(on)L.push(CID);x.likes=L}});save("demo",l);return Promise.resolve({ok:true})}
@@ -539,7 +541,7 @@ function openLb(i){
   $("#lbn").textContent=p.name||"匿名";$("#lbn2").textContent=p.name||"匿名";
   $("#lbm").textContent=fmtD(p.date);$("#lbm").style.display=p.date?"":"none";
   $("#lbct").textContent=p.caption||"";$("#lbcl").style.display="";
-  $("#lbmore").classList.toggle("hide",!MINE[p.id]);menuOff();paintLike(false);
+  $("#lbmore").classList.remove("hide");menuOff();paintLike(false);
   $("#lbp").style.visibility=i>0?"visible":"hidden";
   $("#lbnx").style.visibility=i<POSTS.length-1?"visible":"hidden";
   $("#lb").classList.add("on");
@@ -615,13 +617,15 @@ $("#cp").oninput=function(){$("#cc").textContent=this.value.length};
 $("#go").onclick=submit;
 $("#wall").onclick=function(e){if(Date.now()-LASTDRAG<450)return;var c=e.target.closest(".card");if(c)openLb(+c.dataset.i)};
 $("#lbx").onclick=closeLb;$("#lbp").onclick=function(){openLb(cur-1)};$("#lbnx").onclick=function(){openLb(cur+1)};
-function menuOff(){$("#lbmenu").classList.add("hide");var d=$("#lbd");d.classList.remove("arm");d.textContent="刪除這張照片"}
+function menuOff(){$("#lbmenu").classList.add("hide");var d=$("#lbd");d.classList.remove("arm");d.textContent="刪除這張照片";var n=$("#lbnm");n.classList.add("hide");n.value=""}
 $("#lbmore").onclick=function(e){e.stopPropagation();var m=$("#lbmenu");if(m.classList.contains("hide"))m.classList.remove("hide");else menuOff()};
 $("#lb").addEventListener("click",function(e){if(!e.target.closest("#lbmenu")&&!e.target.closest("#lbmore"))menuOff()});
 $("#lbd").onclick=function(e){
   e.stopPropagation();var p=POSTS[cur],d=this;if(!p)return;
-  if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="再按一次，確定刪除";return}
-  d.disabled=true;
+  var nm=$("#lbnm"),own=!!MINE[p.id];
+  if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent=own?"再按一次，確定刪除":"確定刪除";if(!own){nm.classList.remove("hide");nm.focus()}return}
+  if(!own&&!nm.value.trim()){nm.focus();toast("請輸入發佈者的名字");return}
+  p._nm=nm.value.trim();d.disabled=true;
   apiDel(p).then(function(){delete MINE[p.id];save("mine",MINE);menuOff();d.disabled=false;closeLb();toast("已刪除");return refresh(true).then(function(){render()})}).catch(function(err){d.disabled=false;menuOff();toast(err.message)})
 };
 /* 愛心 */
