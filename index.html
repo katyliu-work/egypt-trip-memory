@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f1e8">
-<title>曉朋友埃及團・九十路公車</title>
+<title>曉朋友埃及團回憶牆</title>
+<meta name="description" content="上傳旅程中你喜歡的照片，一起創作我們的回憶牆">
+<meta property="og:type" content="website">
+<meta property="og:title" content="曉朋友埃及團回憶牆">
+<meta property="og:description" content="上傳旅程中你喜歡的照片，一起創作我們的回憶牆">
+<meta property="og:image" content="https://katyliu-work.github.io/egypt-trip-memory/icon-512.png">
+<meta property="og:url" content="https://katyliu-work.github.io/egypt-trip-memory/">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-title" content="埃及回憶牆">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f7f1e8;--soft:#f0e5d4;--ink:#3b2a1e;--mut:#8a7461;--line:#e8dccb;--cf:#7a4b2a;--gold:#c99a3b;--card:#fffdf9;--err:#b3412f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden}body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
 header{position:sticky;top:0;z-index:20;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:rgba(247,241,232,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
@@ -321,6 +331,35 @@ header small{font-size:12px;line-height:1.45;text-align:center;text-wrap:balance
 .lb .nv:active{transform:translateY(-50%) scale(.94)}
 .lb .cap{padding:10px 24px calc(22px + env(safe-area-inset-bottom));color:var(--ink);font-size:15px;line-height:1.6}
 .sheet::before{display:none!important}.sheet{padding-top:22px!important}.lb .top .who small:empty{display:none}
+.card .meta{gap:8px}.card .meta .n{flex:1 1 auto;min-width:0}.card .meta .d{flex:none;white-space:nowrap}
+
+/* ===== viewer: Instagram-style post (header · photo · actions · likes · caption) ===== */
+.lb .top{padding-bottom:6px}
+.lb .top .who b{font-size:15px;display:none}
+.lb .top #lbmore{background:transparent;border:0;box-shadow:none;width:40px}
+.lb .top #lbmore svg{width:22px;height:22px}
+.lb .menu{position:absolute;right:16px;top:calc(58px + env(safe-area-inset-top));z-index:6;background:#fffdf9;border-radius:14px;padding:6px;min-width:176px;box-shadow:0 0 0 1px rgba(59,42,30,.07),0 10px 30px rgba(59,42,30,.28);animation:menuin .18s ease both}
+@keyframes menuin{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.lb .menu button{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:10px;font-size:14.5px;background:transparent}
+.lb .menu .del{color:#9a8570!important;font-weight:500}
+.lb .menu .del.arm{color:#c0482e!important;font-weight:700;background:rgba(192,72,46,.08)}
+.lb .info{padding:0 30px calc(14px + env(safe-area-inset-bottom))}
+.lb .acts{display:flex;align-items:center;gap:6px;padding:2px 0 0}
+.lb .hb{width:40px;height:40px;margin-left:-6px;margin-bottom:-4px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:transparent;transition:transform .15s}
+.lb .hb:active{transform:scale(.88)}
+.lb .hb svg{width:28px;height:28px;fill:none;stroke:currentColor}
+.lb .hb.on{color:#e0443a}.lb .hb.on svg{fill:#e0443a;stroke:#e0443a}
+.lb .hb.pop svg{animation:hpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hpop{0%{transform:scale(.6)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
+.lb .lk{font-size:14.5px;font-weight:700;color:var(--ink)}
+.lb .cap{padding:0!important;font-size:14.5px;line-height:1.55;max-height:22vh}
+.lb .cap .cl{margin:0}.lb .cap .cl b{font-weight:800;margin-right:4px}
+.lb .acts{padding-bottom:6px!important;align-items:center!important;gap:0!important}.lb .acts .lk{margin-left:-4px}.lb .acts .hb{margin-bottom:0!important}.lb .acts .lk{line-height:40px;display:block}.lb .cap .cl{margin-bottom:6px!important}.lb .cap .dt{margin-top:10px!important;font-size:12px;color:var(--sub);letter-spacing:.04em}
+.lb .stage{padding:8px 30px 8px!important}
+.lb .bh{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;pointer-events:none;opacity:0;color:#fff;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.lb .bh svg{width:100%;height:100%;fill:#fff;stroke:#fff}
+.lb .bh.go{animation:bigheart .85s cubic-bezier(.2,.9,.3,1) both}
+@keyframes bigheart{0%{opacity:0;transform:scale(.3)}22%{opacity:1;transform:scale(1.18)}40%{transform:scale(.96)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15) translateY(-24px)}}
 </style>
 </head>
 <body>
@@ -351,9 +390,13 @@ header small{font-size:12px;line-height:1.45;text-align:center;text-wrap:balance
 </div>
 
 <div class="lb" id="lb">
-  <div class="top"><div class="who"><b id="lbn"></b><small id="lbm"></small></div><button id="lbd" class="del hide" aria-label="刪除"></button><button id="lbx" aria-label="關閉"></button></div>
-  <div class="stage" id="stg"><button class="nv l" id="lbp" aria-label="上一張"></button><img id="lbi" alt=""><button class="nv r" id="lbnx" aria-label="下一張"></button></div>
-  <div class="cap" id="lbc"></div>
+  <div class="top"><div class="who"><b id="lbn"></b></div><button id="lbmore" class="hide" aria-label="更多"></button><button id="lbx" aria-label="關閉"></button></div>
+  <div class="menu hide" id="lbmenu"><button id="lbd" class="del">刪除這張照片</button></div>
+  <div class="stage" id="stg"><button class="nv l" id="lbp" aria-label="上一張"></button><img id="lbi" alt=""><button class="nv r" id="lbnx" aria-label="下一張"></button><div class="bh" id="bh"></div></div>
+  <div class="info">
+    <div class="acts"><button id="lbh" class="hb" aria-label="讚" aria-pressed="false"></button><span id="lbl" class="lk"></span></div>
+    <div class="cap" id="lbc"><p class="cl" id="lbcl"><b id="lbn2"></b> <span id="lbct"></span></p><div class="dt" id="lbm"></div></div>
+  </div>
 </div>
 <div class="toast" id="ts"></div>
 
@@ -378,6 +421,9 @@ function ic(n,s){return '<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+
 var POSTS=[], MINE=load("mine",{}), cur=-1, picked=null, busy=false, DRAG=null, LBV=false, PRESS=null, LASTDRAG=0, MOVING=0, LASTMOVE=0;
 function load(k,d){try{var v=localStorage.getItem("egm_"+k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem("egm_"+k,JSON.stringify(v));return true}catch(e){return false}}
+var CID=load("cid",null);if(!CID){CID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);save("cid",CID)}
+var HEART='<svg viewBox="0 0 24 24" stroke-width="1.9" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8 2.4C20 15.8 12 21 12 21z"/></svg>';
+var DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
 function toast(t,ms){var e=$("#ts");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},ms||2200)}
 
 /* ---------- API（真後端 or 示範模式） ---------- */
@@ -404,6 +450,10 @@ function apiDel(p){
   if(DEMO){var l=(load("demo",null)||seed()).filter(function(x){return x.id!==p.id});save("demo",l);return Promise.resolve({ok:true})}
   return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"del",id:p.id,editKey:MINE[p.id]})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"刪除失敗");return j});
 }
+function apiLike(id,on){
+  if(DEMO){var l=load("demo",null)||seed();l.forEach(function(x){if(x.id===id){var L=(x.likes||[]).filter(function(c){return c!==CID});if(on)L.push(CID);x.likes=L}});save("demo",l);return Promise.resolve({ok:true})}
+  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"like",id:id,cid:CID,on:!!on})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||"按讚失敗");return j});
+}
 function apiMove(id,beforeId){
   if(DEMO){var l=load("demo",null)||seed();var i=-1,j,k;for(k=0;k<l.length;k++)if(l[k].id===id)i=k;
     if(i>-1){var m=l.splice(i,1)[0];j=l.length;if(beforeId)for(k=0;k<l.length;k++)if(l[k].id===beforeId)j=k;l.splice(j,0,m);save("demo",l)}
@@ -413,11 +463,12 @@ function apiMove(id,beforeId){
 function seed(){
   function svg(a,b,t){var s='<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="600" height="800" fill="url(#g)"/><path d="M120 560 300 260 480 560Z" fill="#fff" opacity=".35"/><circle cx="450" cy="200" r="46" fill="#fff" opacity=".45"/><text x="300" y="690" font-size="46" text-anchor="middle" fill="#fff" font-family="sans-serif">'+t+'</text></svg>';return "data:image/svg+xml;utf8,"+encodeURIComponent(s)}
   var D=[["#c99a3b","#7a4b2a","金字塔日出","小美","11/24","終於見到金字塔了！風好大但超值得",600,800],["#8a6a45","#3b2a1e","尼羅河日落","阿凱","11/27","河輪上的夕陽，整艘船安靜下來",600,600],["#d9b774","#8a5a2b","菲萊神廟","奕晴","11/27","小船過去的路上，神廟慢慢靠近",600,720],["#b98652","#5b3a22","阿布辛貝","Amy","11/28","凌晨四點出發，看到的瞬間全都值得",600,560],["#c7a56a","#6b4a2b","帝王谷","阿凱","12/1","墓室裡的星空天花板，抬頭看好久",600,800],["#a98458","#4a3322","熱氣球","小美","11/30","升空的那一刻，整片路克索都亮了",600,640],["#d3b27c","#7d5530","駱駝","Amy","11/25","牠一直看著我，像在說你好慢",600,760],["#b48a5a","#4d3524","沙漠露營","奕晴","12/3","半夜的星星多到不像真的",600,680]];
-  return D.map(function(d,i){return {id:"s"+i,time:Date.now()-i*3600e3,name:d[3],date:d[4],caption:d[5],w:d[6],h:d[7],url:svg(d[0],d[1],d[2]),editKey:"x"}});
+  return D.map(function(d,i){return {id:"s"+i,time:Date.now()-i*3600e3,name:d[3],date:d[4],caption:d[5],w:d[6],h:d[7],url:svg(d[0],d[1],d[2]),editKey:"x",likes:(i%3===0?["x1","x2","x3"]:i%3===1?["x1"]:[])}});
 }
 
 /* ---------- 顯示 ---------- */
 var AVC=["#b9774a","#5f8a84","#c0643d","#a88a3f","#7d6a8f","#6b7f5a"];
+function fmtD(v){if(!v)return"";v=String(v);if(/^\d{4}-\d{2}-\d{2}T/.test(v)){var d=new Date(v);if(!isNaN(d)){try{var pp=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric"}).formatToParts(d),m="",dd="";pp.forEach(function(x){if(x.type==="month")m=x.value;if(x.type==="day")dd=x.value});return m+"/"+dd}catch(e){return(d.getMonth()+1)+"/"+d.getDate()}}}return v}
 function hue(s){return AVC[hh(s)%AVC.length]}
 function RM(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
 function tfmt(t){var d=new Date(t);return (d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
@@ -454,7 +505,7 @@ function render(){
     var m=document.createElement("div");m.className="meta";
     var n=document.createElement("span");n.className="n";n.textContent=p.name||"匿名";
     m.appendChild(n);
-    if(p.date){var d=document.createElement("span");d.className="d";d.textContent=p.date;m.appendChild(d)}
+    if(p.date){var d=document.createElement("span");d.className="d";d.textContent=fmtD(p.date);m.appendChild(d)}
     tx.appendChild(m);b.appendChild(tx);
     if((h>>>9)%10<4){var st=document.createElement("span");st.className="stk";st.innerHTML=STK[(h>>>13)%3];b.appendChild(st)}
     w.appendChild(b);reveal(b,"p"+p.id);
@@ -468,7 +519,7 @@ function refresh(quiet){
   if(!quiet&&!POSTS.length)skeleton();
   return apiList().then(function(l){
     var changed=JSON.stringify(l.map(function(x){return x.id}))!==JSON.stringify(POSTS.map(function(x){return x.id}));
-    POSTS=l;if(changed||!quiet)render();
+    POSTS=l;if(changed||!quiet)render();if(cur>-1&&$("#lb").classList.contains("on")&&POSTS[cur])paintLike(false);
   }).catch(function(e){if(!quiet){$("#wall").innerHTML="";toast("讀取失敗，請確認網路後重新開啟頁面")}})
   ;
 }
@@ -485,10 +536,10 @@ function openLb(i){
   im.src=p.url?p.url:imgUrl(p,1400);
   im.onerror=function(){if(!p.url&&!this.dataset.f){this.dataset.f=1;this.src=fallbackUrl(p,1400)}};
   im.dataset.f="";
-  $("#lbn").textContent=p.name||"匿名";
-  $("#lbm").textContent=p.date||"";
-  $("#lbc").textContent=p.caption||"";
-  $("#lbd").classList.toggle("hide",!MINE[p.id]);
+  $("#lbn").textContent=p.name||"匿名";$("#lbn2").textContent=p.name||"匿名";
+  $("#lbm").textContent=fmtD(p.date);$("#lbm").style.display=p.date?"":"none";
+  $("#lbct").textContent=p.caption||"";$("#lbcl").style.display="";
+  $("#lbmore").classList.toggle("hide",!MINE[p.id]);menuOff();paintLike(false);
   $("#lbp").style.visibility=i>0?"visible":"hidden";
   $("#lbnx").style.visibility=i<POSTS.length-1?"visible":"hidden";
   $("#lb").classList.add("on");
@@ -550,7 +601,7 @@ function submit(){
 
 /* ---------- 事件 ---------- */
 $("#fabi").innerHTML=ic("plus",22);$("#shx").innerHTML=ic("x",18);
-$("#lbx").innerHTML=ic("x");$("#lbd").innerHTML=ic("trash");$("#lbp").innerHTML=ic("left",22);$("#lbnx").innerHTML=ic("right",22);
+$("#lbx").innerHTML=ic("x");$("#lbmore").innerHTML=DOTS;$("#lbh").innerHTML=HEART;$("#bh").innerHTML=HEART;$("#lbp").innerHTML=ic("left",22);$("#lbnx").innerHTML=ic("right",22);
 $("#em").innerHTML=ic("img",46)+'<b>還沒有照片</b>成為第一個分享旅行亮點的人吧';
 $("#dt").innerHTML='<option value="">不指定</option>'+TRIP.map(function(d){return '<option>'+d+'</option>'}).join("");
 $("#fab").onclick=openSheet;$("#mk").onclick=closeSheet;$("#shx").onclick=closeSheet;
@@ -564,10 +615,38 @@ $("#cp").oninput=function(){$("#cc").textContent=this.value.length};
 $("#go").onclick=submit;
 $("#wall").onclick=function(e){if(Date.now()-LASTDRAG<450)return;var c=e.target.closest(".card");if(c)openLb(+c.dataset.i)};
 $("#lbx").onclick=closeLb;$("#lbp").onclick=function(){openLb(cur-1)};$("#lbnx").onclick=function(){openLb(cur+1)};
-$("#lbd").onclick=function(){
-  var p=POSTS[cur];if(!p||!confirm("確定要刪除這張照片嗎？"))return;
-  apiDel(p).then(function(){delete MINE[p.id];save("mine",MINE);closeLb();toast("已刪除");return refresh(true).then(function(){render()})}).catch(function(e){toast(e.message)})
+function menuOff(){$("#lbmenu").classList.add("hide");var d=$("#lbd");d.classList.remove("arm");d.textContent="刪除這張照片"}
+$("#lbmore").onclick=function(e){e.stopPropagation();var m=$("#lbmenu");if(m.classList.contains("hide"))m.classList.remove("hide");else menuOff()};
+$("#lb").addEventListener("click",function(e){if(!e.target.closest("#lbmenu")&&!e.target.closest("#lbmore"))menuOff()});
+$("#lbd").onclick=function(e){
+  e.stopPropagation();var p=POSTS[cur],d=this;if(!p)return;
+  if(!d.classList.contains("arm")){d.classList.add("arm");d.textContent="再按一次，確定刪除";return}
+  d.disabled=true;
+  apiDel(p).then(function(){delete MINE[p.id];save("mine",MINE);menuOff();d.disabled=false;closeLb();toast("已刪除");return refresh(true).then(function(){render()})}).catch(function(err){d.disabled=false;menuOff();toast(err.message)})
 };
+/* 愛心 */
+function paintLike(pop){
+  var p=POSTS[cur];if(!p)return;var L=p.likes||[],on=L.indexOf(CID)>-1,h=$("#lbh");
+  h.classList.toggle("on",on);h.setAttribute("aria-pressed",on?"true":"false");
+  $("#lbl").textContent=L.length?String(L.length):"成為第一個按讚的人";
+  if(pop&&!RM()){h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop")}
+}
+function setLike(on){
+  var p=POSTS[cur];if(!p)return;var prev=(p.likes||[]).slice();
+  var L=prev.filter(function(c){return c!==CID});if(on)L.push(CID);
+  if(L.length===prev.length&&on===(prev.indexOf(CID)>-1))return;
+  p.likes=L;paintLike(true);LASTMOVE=Date.now();MOVING++;
+  apiLike(p.id,on).then(function(j){MOVING--;LASTMOVE=Date.now();if(j&&j.likes)p.likes=j.likes;if(POSTS[cur]===p)paintLike(false)},
+    function(){MOVING--;LASTMOVE=0;p.likes=prev;toast("按讚失敗，請稍後再試");if(POSTS[cur]===p)paintLike(false)});
+}
+var LASTTAP=0,LASTDBL=0;
+function dblLike(){
+  if(Date.now()-LASTDBL<500)return;LASTDBL=Date.now();
+  var b=$("#bh");b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
+  var p=POSTS[cur];if(p&&(p.likes||[]).indexOf(CID)<0)setLike(true);
+}
+$("#lbh").onclick=function(){var p=POSTS[cur];if(!p)return;setLike((p.likes||[]).indexOf(CID)<0)};
+$("#lbi").addEventListener("dblclick",dblLike);
 var sx=0;$("#stg").addEventListener("touchstart",function(e){sx=e.changedTouches[0].clientX},{passive:true});
 $("#stg").addEventListener("touchend",function(e){var dx=e.changedTouches[0].clientX-sx;if(!LBV&&Math.abs(dx)>60)openLb(cur+(dx<0?1:-1))},{passive:true});
 document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains("on"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")openLb(cur-1);if(e.key==="ArrowRight")openLb(cur+1)});
@@ -671,7 +750,7 @@ if(DEMO){var b=$("#bn");b.textContent=API_URL?"示範模式：這裡的內容只
   lb.addEventListener("touchstart",function(e){
     g=null;LBV=false;if(!lb.classList.contains("on")||e.touches.length>1)return;
     var cp=$("#lbc");if(e.target.closest("#lbc")&&cp.scrollHeight>cp.clientHeight+2)return;
-    var t=e.touches[0];g={x:t.clientX,y:t.clientY,t0:Date.now(),v:false,h:false,dy:0};
+    var t=e.touches[0];g={x:t.clientX,y:t.clientY,t0:Date.now(),v:false,h:false,dy:0,tg:e.target};
   },{passive:true});
   lb.addEventListener("touchmove",function(e){
     if(!g)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
@@ -683,7 +762,9 @@ if(DEMO){var b=$("#bn");b.textContent=API_URL?"示範模式：這裡的內容只
       lb.style.transform="translateY("+g.dy+"px) scale("+(1-k*.08)+")";lb.style.opacity=String(1-k*.5);lb.style.borderRadius=(k*28)+"px"}
   },{passive:false});
   function lbEnd(){
-    if(!g)return;var d=g;g=null;if(!d.v)return;
+    if(!g)return;var d=g;g=null;
+    if(!d.v&&!d.h&&Date.now()-d.t0<300&&d.tg&&d.tg.closest&&d.tg.closest("#stg")&&!d.tg.closest(".nv")){var nw=Date.now();if(nw-LASTTAP<330){LASTTAP=0;dblLike()}else LASTTAP=nw}
+    if(!d.v)return;
     var vel=d.dy/Math.max(1,Date.now()-d.t0);
     if(d.dy>110||(vel>.6&&d.dy>40)){
       lb.style.transition="transform .24s cubic-bezier(.5,0,.9,.4),opacity .24s";
